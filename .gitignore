@@ -1,0 +1,23 @@
+# Local notebooks, attachments and directory mappings
+.data/
+*.sqlite*
+*.db
+folders.json
+
+# Project backups, discussion notes and exported diagrams
+*.mailuo.json
+*-????-??-??.json
+*-????-??-??.md
+*-????-??-??.svg
+backups/
+exports/
+
+# Local settings and tooling
+.env
+.env.*
+*.pem
+*.key
+*.log
+.DS_Store
+node_modules/
+coverage/

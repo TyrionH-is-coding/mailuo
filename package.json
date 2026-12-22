@@ -1,0 +1,20 @@
+{
+  "name": "mailuo-research",
+  "private": true,
+  "license": "Apache-2.0",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/core.mjs tests/discussion.mjs tests/server.mjs",
+    "test:live": "RUN_CODEX_TEST=1 node --test tests/server-live.mjs"
+  },
+  "description": "脉络 · 本地科研笔记、证据图谱与机制图",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TyrionH-is-coding/mailuo.git"
+  }
+}

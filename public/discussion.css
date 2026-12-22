@@ -1,0 +1,53 @@
+.actions .gptEntry{margin-left:8px;border:1px solid #dcd9ef;font-weight:550;color:#503aa8;background:#faf9ff;gap:4px}
+.actions .gptEntry:hover{background:#f0ecff;border-color:#c3b8f8}
+.gptEntry i{font-style:normal;font-size:15px;line-height:1}
+.discussion[open]{width:min(660px,95vw);max-height:92dvh;overscroll-behavior:contain}
+.discussion .modal-title{padding-bottom:6px}
+.discussion .modal-body{padding-bottom:0}
+.gptTabs{display:flex;gap:18px;margin-bottom:16px;border-bottom:1px solid var(--border)}
+.gptTabs button{padding:7px 2px 10px;border-radius:0;color:var(--muted);border-bottom:2px solid transparent;background:none}
+.gptTabs button[aria-pressed=true]{color:var(--g);border-bottom-color:var(--g);font-weight:600}
+.gptScope{display:flex;background:#f0f1f7;border:1px solid #ecedf5;padding:3px;border-radius:10px}
+.gptScope button{flex:1;color:#60647a;gap:7px}
+.gptScope button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #25214a17;color:var(--g);font-weight:600}
+#gpt-record{margin-top:10px;width:100%}
+.gptStatus{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:15px 0 8px;font-size:13px}
+.gptStatus small{color:#646885}
+.discussion textarea{display:block;width:100%;font-size:13px;resize:vertical;min-height:78px}
+#gpt-preview{height:clamp(145px,29dvh,328px);background:#f9fafe;padding:13px 15px;line-height:1.72;color:#3a3e55;scrollbar-width:thin}
+.gptOptions{padding:12px 0 5px;font-size:13px}
+.discussion summary{cursor:pointer;color:#5645a4;font-weight:510}
+.discussion details label{margin-block:10px}
+.gptCheck{display:flex;align-items:baseline;gap:7px;font-weight:400;cursor:pointer}
+.gptCheck input{margin:0;flex:none;width:15px;height:15px;accent-color:var(--g);align-self:flex-start;margin-top:3px}
+.gptCheck strong{flex:none;color:var(--g)}
+#gpt-chats{margin-top:6px}
+.gptPrivate{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#676b82;padding:6px 0 13px}
+.gptPrivate svg{flex:none;margin-top:2px}
+.gptBottom{position:sticky;bottom:0;display:flex;align-items:center;gap:9px;border-top:1px solid var(--border);padding:14px 0 17px;background:white;flex-wrap:wrap}
+.gptBottom span{font-size:12px;color:#564398;flex:1}
+#gpt-return>p{font-size:13px;margin-bottom:12px;line-height:1.8}
+.gptItem{padding:14px;background:#f7f7fc;border-radius:10px;margin-bottom:12px}
+.gptItem details{font-size:12px;margin:7px 0 9px 22px}
+.gptItem p{max-height:180px;overflow:auto;white-space:pre-wrap;color:var(--muted)}
+#gpt-result{color:#774e37}
+.gptBottom:has(#gpt-commit[hidden]):has(#gpt-result:empty){display:none}
+@media(max-width:839px){
+  .identity{flex:1;min-width:0;width:auto}
+  .actions .gptEntry{font-size:12px;padding:4px 7px;margin-left:3px}
+}
+@media(max-width:650px){
+  .actions .gptEntry span,.actions .gptEntry i{display:none}
+  .actions .gptEntry{min-height:31px}
+  .discussion .modal-body{padding-inline:15px}
+  .discussion .modal-title{padding-inline:15px}
+  .gptTabs{gap:14px}
+  .gptStatus{margin-top:10px}
+  .gptBottom span:not(:empty){flex-basis:100%}
+  .gptBottom button{flex:1}
+  .gptBottom span:empty{display:none}
+}
+@media(max-width:380px){
+  .actions .gptEntry{padding:4px}
+  .workspace .brand{display:none}
+}

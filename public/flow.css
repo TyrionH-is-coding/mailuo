@@ -1,0 +1,150 @@
+/* The mechanism opens over the project canvas. The project and its zoom
+   stay mounted underneath so returning does not destroy an entry draft. */
+.flowBadge{position:absolute;right:9px;top:11px;min-height:24px;border-radius:7px;padding:2px 6px;color:#5d43bd;background:#f1edff;gap:3px;font-size:11px;line-height:1}
+.flowBadge:hover,.flowBadge:focus-visible{background:#e3dbff;color:#4322aa}
+.compact .flowBadge,.vertical .flowBadge{top:10px;right:8px;padding-inline:5px}
+.flowEntry{display:flex;align-items:center;width:100%;background:#f6f4ff;border:1px solid #e4ddfa;color:#493b88;text-align:left;gap:11px;padding:13px 12px;margin:14px 0 16px;border-radius:12px}
+.flowEntry i{display:grid;place-items:center;background:#e8e1ff;color:var(--g);width:35px;height:35px;border-radius:10px;flex:none}
+.flowEntry span{display:grid;min-width:0;flex:1;gap:4px}
+.flowEntry strong{overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.flowEntry b{display:flex;align-items:center;font-weight:500;font-size:12px;gap:2px;color:var(--g)}
+.flowEntry small{font-size:11px}
+.flowEntry:hover{background:#eee9ff;border-color:#c9bdfb}
+.flowActive>:not(.flowSurface){visibility:hidden}
+.flowSurface{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;background:var(--canvas);overflow:hidden}
+.flowHead,.flowMain,.flowBottom,.flowTools,.flZoom{display:flex;align-items:center}
+.flowHead{flex:none;padding:11px 20px;min-height:62px;background:white;gap:6px;border-bottom:1px solid var(--border);z-index:8}
+.flowHead button{padding-inline:10px}
+.flowHead [data-flow=exit]{color:var(--g);font-weight:550}
+.flowHead [data-flow=exit] svg{transform:rotate(0)}
+.flowHead .flowName{font-size:15px;font-weight:610;min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;text-align:left;max-width:34vw}
+.flowSave,.flowParent,.flowCrumb{color:var(--muted);font-size:13px;white-space:nowrap}
+.flowParent{max-width:22vw;overflow:hidden;text-overflow:ellipsis}
+.flowCrumb{color:#a09ea9}
+.flowSave{font-size:12px;padding-right:10px}
+.flowSave:before{content:"";width:6px;height:6px;background:#72ae9f;border-radius:50%;display:inline-block;vertical-align:middle;margin-right:6px}
+.flowSave.failed:before{background:#b54644}
+.flDivider{height:19px;width:1px;background:var(--border);margin:0 7px;flex:none}
+.flowMain{flex:1;min-height:0;position:relative;align-items:stretch}
+.flCanvas{position:relative;min-width:0;flex:1;display:flex;flex-direction:column;background-color:#f8f9fd;background-image:radial-gradient(circle,#dfe2f1 .75px,transparent 1px);background-size:22px 22px}
+.flSpace{position:relative;flex:1;min-height:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;outline:0}
+.flScene{display:block;position:absolute;inset:0;-webkit-user-select:none}
+.flScene text{pointer-events:none}
+.flWire{cursor:pointer;outline:none}
+.flWire:is(:hover,:focus-visible) .flStroke{stroke-width:4px}
+.flNode{cursor:grab;outline:none}
+.flNode:is(:hover,:focus-visible) .flCard{filter:drop-shadow(0 0 4px #7761d77a)}
+.grabbing,.grabbing *{cursor:grabbing}
+.connecting,.connecting .flNode{cursor:crosshair}
+.connecting .flWire{pointer-events:none}
+.flowTools,.flZoom{gap:3px;background:white;padding:5px;border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.flowTools{align-self:flex-start;margin:17px 0 0 20px;flex:none}
+.flowTools button{padding-inline:10px}
+.flowTools .flRedo svg{transform:scaleX(-1)}
+.flowTools [aria-pressed=true]{color:var(--g);background:var(--light)}
+.flEmpty{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;line-height:2.6}
+.flEmpty p{font-size:13px;white-space:nowrap;margin:3px 0 12px;color:var(--muted)}
+.flowBottom{flex:none;padding:0 20px 17px;justify-content:space-between;gap:12px}
+.flZoom button{color:#575975;font-size:12px;padding:4px 7px;min-height:29px}
+.flPercent{font-variant-numeric:tabular-nums;min-width:48px}
+.flHelp{flex:none;display:flex;align-items:center;margin-left:-8px}
+.flowHead .flHelpTrigger{padding:4px;width:30px;min-height:30px;color:#76778d;border-radius:50%}
+.flowHead .flHelpTrigger:is(:hover,[aria-expanded=true]){background:#efebff;color:var(--g)}
+.flHelp.pinned .flHelpTrigger{background:#e6dfff}
+#flowKey{position:fixed;z-index:12;padding-top:10px;width:min(390px,calc(100vw - 20px));text-align:left}
+#flowKey:before{position:absolute;content:"";left:var(--key-x);top:5px;width:10px;height:10px;background:white;border-left:1px solid #dcdfea;border-top:1px solid #dcdfea;transform:translateX(-50%) rotate(45deg)}
+.flHelpCard{padding:14px 17px 13px;border:1px solid #dcdfea;border-radius:15px;background:#fff;color:var(--ink);box-shadow:0 10px 35px #30285621,0 2px 5px #3028560d;max-height:calc(100dvh - 80px);overflow:auto;overscroll-behavior:contain}
+.flHelpHead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.flHelpHead strong{font-size:15px;font-weight:620}
+.flHelpCard section{margin-top:10px;border-top:1px solid #eeeff5;padding-top:10px}
+.flHelpCard h3{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 7px}
+.flHelpCard section>div{display:grid;grid-template-columns:1fr 1fr;gap:7px 9px}
+.flHelpCard section span{display:flex;gap:6px;align-items:center;line-height:1.45;font-size:13px;color:#33374e}
+.flHelpCard section svg{flex:none}
+.flHelpCard footer{margin-top:12px;padding:8px 10px;color:var(--muted);font-size:12px;background:#f6f7fb;border-radius:7px}
+.flFrameOptions{margin:0;border:1px solid var(--border);border-radius:10px;display:grid;gap:10px;padding:12px}
+.flFrameOptions legend{font-size:13px;font-weight:550;padding:0 4px}
+.flTip{position:absolute;top:16px;right:20px;font-size:13px;line-height:1.6;padding:9px 14px;color:#5339ad;border:1px solid #dfd6ff;background:#f0edff;border-radius:10px;pointer-events:none}
+.flTip:empty{display:none}
+.flEditor{flex:none;display:flex;flex-direction:column;min-height:0;background:white;border-left:1px solid var(--border);position:relative;z-index:5}
+.flEditor .panelHead{padding:10px 16px;border-bottom:1px solid var(--border)}
+#flFields{overflow:auto;padding:20px;overscroll-behavior:contain}
+#flFields input,#flFields textarea,#flFields select{font-size:14px;line-height:1.65;font-weight:400}
+#flFields .flCheck{display:flex;align-items:center;gap:8px}
+#flFields .flCheck input{margin:0;width:16px;height:16px;accent-color:var(--g)}
+#flFields .flDelete{align-self:flex-start;color:#b54644}
+#flFields .flDelete:hover{background:#fff1f0}
+@media(max-width:980px){
+  .flowParent,.flowCrumb,.flowHead .flDivider,.flowSave{display:none}
+  .flowHead{padding-inline:8px}
+}
+@media(max-width:839px){
+  .flEditor{position:absolute;right:0;top:0;bottom:0;box-shadow:-6px 0 30px #28355a17}
+  .flEditor #flFields input,.flEditor #flFields textarea{font-size:16px}
+  .flowHead .flowName{flex:0 1 auto;max-width:none}
+  .flowTools{margin:12px 0 0 12px}
+  .flowBottom{padding:0 12px 12px}
+}
+@media(max-width:560px){
+  .flowHead button{padding:6px;font-size:12px}
+  .flowHead .flowName{font-size:13px}
+  .flowHead [data-flow=reference],.flowHead [data-flow=export]{font-size:0;gap:0}
+  .flTip{top:67px;right:10px}
+  .flowHead .flHelpTrigger{flex:none;padding:4px}
+  .flowHead .flowName{min-width:32px}
+  .flHelpCard{padding:12px}
+  .flHelpCard section span{font-size:12px}
+  .flHelpCard section svg{width:28px}
+  .flHelpCard section:nth-of-type(3)>div{grid-template-columns:1fr}
+  .flowBottom{justify-content:center;gap:7px}
+}
+
+/* The case and attached mechanisms live in the same pan and zoom space. */
+.centerMap .nodebox[data-fold=top] .fold{left:50%;right:auto;top:0;transform:translate(-50%,-50%)}
+.centerMap .nodebox[data-fold=bottom] .fold{left:50%;right:auto;top:100%;transform:translate(-50%,-50%)}
+.centerMap .nodebox[data-fold=left] .fold{left:0;right:auto;transform:translate(-50%,-50%)}
+.centerMap .root .node{box-shadow:0 10px 26px #6243c029,0 0 0 6px #e9e4ff}
+.centerMap .root .node strong{font-size:16px}
+.centerMap .root .knownTerm{color:white}
+.centerMap .merge .node{background:#fff;border-color:#b7a7eb}
+.centerMap .merge .nodeTag{color:#6944b3}
+.centerMap .rel{padding:2px 8px;font-size:12px;color:#725bbc;background:#f5f2ff;border:1px solid #e2daf9;border-radius:12px}
+.centerMap .nodebox.quiet{opacity:.68}
+.centerMap .nodebox.quiet:hover{opacity:1}
+.flowBadge[aria-expanded=true]{background:#6643c7;color:white}
+.inlineFlow{position:absolute;background:#ffffffeb;box-shadow:0 5px 18px #3e327509;border:1px solid #d8d8eb;border-radius:21px;overflow:hidden;display:grid;grid-template-rows:47px 1fr 37px}
+.inlineHead,.inlineFlow footer,.inlineTools{display:flex;align-items:center;gap:8px}
+.inlineHead{padding:6px 14px 5px 22px;border-bottom:1px solid #eceaf4}
+.inlineHead strong{font-size:17px;color:#30304a;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.inlineHead button,.inlineTools button{font-weight:540;color:#6246bf;font-size:14px;padding:5px 9px;min-height:29px;white-space:nowrap}
+.inlineHead button:hover,.inlineTools button:hover{background:#f0ebff}
+.inlineDrawing{display:block;width:calc(100% - 24px);height:100%;margin:auto;overflow:visible;min-height:0}
+.inlineDrawing .flNode,.inlineDrawing .flWire{cursor:pointer}
+.inlineDrawing .flNode[aria-pressed=true] .flCard{stroke-width:4px;filter:drop-shadow(0 1px 6px #563ac656)}
+.inlineDrawing .flWire[aria-pressed=true] .flStroke{stroke-width:4px}
+.inlineFlow footer{padding:0 18px;gap:19px;color:#60637b;font-size:13px;border-top:1px solid #eeedf6;justify-content:center}
+.inlineFlow footer span:nth-child(3){color:#167763}
+.inlineFlow footer span:last-child{color:#b7393e}
+.inlineTools{position:absolute;left:50%;transform:translateX(-50%);background:#fff;pointer-events:auto;border:1px solid var(--border);box-shadow:var(--shadow);border-radius:11px;padding:3px;gap:0}
+.inlineTools button{font-size:12px}
+.inlineHint{position:absolute;z-index:5;top:15px;right:15px;width:min(336px,calc(100% - 30px));max-height:calc(100% - 80px);overflow:auto;background:white;border:1px solid #dcdbea;box-shadow:0 6px 30px #35285b21;padding:13px 17px;border-radius:15px;cursor:auto;touch-action:pan-y;user-select:text;overflow-wrap:anywhere}
+.inlineHint b{font-size:15px}
+.inlineHint small{color:#6446bc}
+.inlineHint p.notebody{font-size:14px;line-height:1.7;margin:10px 0 3px;max-height:35vh;overflow:auto}
+@container canvas (max-width: 770px){
+  .inlineTools{left:auto;right:0;top:-45px;transform:none}
+  .inlineTools button{padding:4px 7px}
+}
+/* Keep titles legible in the joint overview. A click still shows the complete note. */
+.smallScale .inlineDrawing .flNode text+text{display:none}
+.smallScale .inlineDrawing .flNode:has(text+text) text:first-of-type{transform:translateY(10px)}
+.smallScale .inlineDrawing .flNode text:first-of-type[font-size="20"]{font-size:23px}
+.smallScale .inlineDrawing .flWire g text{font-size:14px}
+.smallScale.centerMap .node strong{font-size:16px;line-height:1.32}
+.smallScale.centerMap .nodeTag{font-size:13px}
+.smallScale.centerMap .rel{font-size:13px}
+.smallScale .inlineHead strong{font-size:19px}
+.smallScale .inlineFlow footer{font-size:15px}
+.smallScale .inlineDrawing .flNode:has(text+text):is(:hover,:focus-visible) text:first-of-type{transform:none}
+.smallScale .inlineDrawing .flNode:is(:hover,:focus-visible) text+text{display:block}
+.inlineDrawing text{pointer-events:none}
